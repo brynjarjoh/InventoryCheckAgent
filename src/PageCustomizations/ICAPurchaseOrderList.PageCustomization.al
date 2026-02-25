@@ -11,6 +11,9 @@ using Microsoft.Purchases.Document;
 
 pagecustomization "ICA Purchase Order List" customizes "Purchase Order List"
 {
+    ClearLayout = true; // Start with a clean slate to only show relevant fields
+    ClearActions = true; // Remove actions to simplify the interface
+    ClearViews = true; // Remove views to focus on the main form
     layout
     {
         // ====================================================================

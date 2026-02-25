@@ -11,6 +11,8 @@ using Microsoft.Purchases.Document;
 
 pagecustomization "ICA Purchase Order Subform" customizes "Purchase Order Subform"
 {
+    ClearLayout = true; // Start with a clean slate to only show relevant fields
+    ClearActions = true; // Remove actions to simplify the interface
     layout
     {
         // ====================================================================
