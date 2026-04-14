@@ -94,5 +94,9 @@ pagecustomization "ICA Purchase Order" customizes "Purchase Order"
         {
             Visible = false; // Hide: Advanced feature
         }
+        modify("PurchLines")
+        {
+            Visible = true; // Show: We'll customize this separately
+        }
     }
 }

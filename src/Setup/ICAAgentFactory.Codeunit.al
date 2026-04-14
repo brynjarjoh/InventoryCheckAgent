@@ -2,23 +2,14 @@ codeunit 50104 "ICA Agent Factory" implements IAgentFactory
 {
     Access = Internal;
 
-    procedure GetDefaultProfile(var TempAllProfile: Record "All Profile" temporary)
-    var
-        Agent: Codeunit Agent;
-        ModuleInfo: ModuleInfo;
-    begin
-        NavApp.GetCurrentModuleInfo(ModuleInfo);
-        Agent.PopulateDefaultProfile('ICA Inventory Check Agent', ModuleInfo.Id, TempAllProfile);
-    end;
-
     procedure GetDefaultInitials(): Text[4]
     begin
-        exit('ICA');
+        exit(ICAAgentSetup.GetInitials());
     end;
 
     procedure GetFirstTimeSetupPageId(): Integer
     begin
-        exit(Page::"ICA Setup Dialog");
+        exit(ICAAgentSetup.GetSetupPageId());
     end;
 
     procedure ShowCanCreateAgent(): Boolean
@@ -31,16 +22,16 @@ codeunit 50104 "ICA Agent Factory" implements IAgentFactory
         exit(Enum::"Copilot Capability"::"Inventory Check Agent");
     end;
 
-    procedure GetDefaultAccessControls(var TempAccessControlBuffer: Record "Access Control Buffer" temporary);
-    var
-        ModuleInfo: ModuleInfo;
+    procedure GetDefaultProfile(var TempAllProfile: Record "All Profile" temporary)
     begin
-        NavApp.GetCurrentModuleInfo(ModuleInfo);
-        TempAccessControlBuffer.Init();
-        TempAccessControlBuffer."Company Name" := CopyStr(CompanyName(), 1, MaxStrLen(TempAccessControlBuffer."Company Name"));
-        TempAccessControlBuffer.Scope := TempAccessControlBuffer.Scope::System;
-        TempAccessControlBuffer."App ID" := ModuleInfo.Id;
-        TempAccessControlBuffer."Role ID" := 'SUPER (DATA)';
-        TempAccessControlBuffer.Insert();
+        ICAAgentSetup.GetDefaultProfile(TempAllProfile);
     end;
+
+    procedure GetDefaultAccessControls(var TempAccessControlBuffer: Record "Access Control Buffer" temporary)
+    begin
+        ICAAgentSetup.GetDefaultAccessControls(TempAccessControlBuffer);
+    end;
+
+    var
+        ICAAgentSetup: Codeunit "ICA Agent Setup";
 }

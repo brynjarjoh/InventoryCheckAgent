@@ -17,6 +17,7 @@ table 50102 "ICA Setup"
     InherentEntitlements = RIMDX;
     InherentPermissions = RIMDX;
     ReplicateData = false;
+    DataPerCompany = false;
 
     fields
     {

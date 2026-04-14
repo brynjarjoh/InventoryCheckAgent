@@ -4,36 +4,39 @@ codeunit 50103 "ICA Agent Metadata" implements IAgentMetadata
 
     procedure GetDisplayName(): Text[80]
     begin
-        exit('Inventory Check Agent');
+        exit(ICAAgentSetup.GetDisplayName());
     end;
 
-    procedure GetInitials(AgentUserId: Guid): Text[4];
+    procedure GetInitials(AgentUserId: Guid): Text[4]
     begin
-        exit('ICA');
+        exit(ICAAgentSetup.GetInitials());
     end;
 
-    procedure GetSetupPageId(AgentUserId: Guid): Integer;
+    procedure GetSetupPageId(AgentUserId: Guid): Integer
     begin
-        exit(Page::"ICA Setup Dialog");
+        exit(ICAAgentSetup.GetSetupPageId());
     end;
 
     procedure GetSummaryPageId(AgentUserId: Guid): Integer
     begin
-        exit(Page::"ICA KPI");
+        exit(ICAAgentSetup.GetSummaryPageId());
     end;
 
     procedure GetAgentTaskMessagePageId(AgentUserId: Guid): Integer
     begin
-        exit(Page::"Agent Task Message Card"); // Use default
+        exit(Page::"Agent Task Message Card");
     end;
 
-    procedure GetAgentAnnotations(AgentUserId: Guid; var Annotations: Record "Agent Annotation");
+    procedure GetAgentAnnotations(AgentUserId: Guid; var Annotations: Record "Agent Annotation")
     begin
-        // No custom annotations for this agent
+        Clear(Annotations);
     end;
 
-    procedure GetAgentTaskMessagePageId(AgentUserId: Guid; MessageId: Guid): Integer;
+    procedure GetAgentTaskMessagePageId(AgentUserId: Guid; MessageId: Guid): Integer
     begin
-        exit(Page::"Agent Task Message Card"); // Use default
+        exit(Page::"Agent Task Message Card");
     end;
+
+    var
+        ICAAgentSetup: Codeunit "ICA Agent Setup";
 }
